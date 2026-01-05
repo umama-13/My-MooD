@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zunii's Mood</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      font-style: italic; /* 🔥 ALL TEXT ITALIC */
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      transition:0.6s ease;
+    }
+
+    .main-title{
+      font-size:42px;
+      margin-bottom:30px;
+      transition:0.4s;
+    }
+
+    .container{
+      width:100%;
+      max-width:420px;
+      padding:35px 25px;
+      border-radius:22px;
+      text-align:center;
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(12px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    }
+
+    #moodText{
+      font-size:28px;
+      margin-bottom:25px;
+      transition:0.4s;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      font-size:18px;
+      border-radius:50px;
+      border:none;
+      cursor:pointer;
+      transition:0.4s;
+      font-weight:600;
+    }
+
+    @media(max-width:480px){
+      .main-title{font-size:32px;}
+      #moodText{font-size:24px;}
+      button{font-size:16px;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="main-title" id="mainTitle">Zunii's Mood</h1>
+
+  <div class="container">
+    <h1 id="moodText">Normal Mood 🙂</h1>
+    <button id="moodBtn" onclick="changeMood()">Change Mood</button>
+  </div>
+
+  <script>
+    const moods = [
+      {
+        name: "Sad Mood 💔",
+        bg: "#0f172a",
+        title: "#e5e7eb",
+        text: "#c7d2fe",
+        btnBg: "#1e293b",
+        btnText: "#e5e7eb",
+        glow: "#6366f1"
+      },
+      {
+        name: "Happy Mood 😄",
+        bg: "#fff7ed",
+        title: "#000",
+        text: "#7c2d12",
+        btnBg: "#facc15",
+        btnText: "#000",
+        glow: "#f59e0b"
+      },
+      {
+        name: "Romantic Mood ❤️",
+        bg: "#ffe4e6",
+        title: "#9f1239",
+        text: "#be123c",
+        btnBg: "#fb7185",
+        btnText: "#fff",
+        glow: "#f43f5e"
+      },
+      {
+        name: "Chill Mood 😌",
+        bg: "#ecfeff",
+        title: "#0f172a",
+        text: "#0369a1",
+        btnBg: "#22d3ee",
+        btnText: "#000",
+        glow: "#06b6d4"
+      },
+      {
+        name: "Angry Mood 😡",
+        bg: "#1f2933",
+        title: "#fff",
+        text: "#fecaca",
+        btnBg: "#dc2626",
+        btnText: "#fff",
+        glow: "#ef4444"
+      },
+      {
+        name: "Normal Mood 🙂",
+        bg: "#f8fafc",
+        title: "#000",
+        text: "#334155",
+        btnBg: "#0f172a",
+        btnText: "#fff",
+        glow: "#64748b"
+      }
+    ];
+
+    function changeMood(){
+      const mood = moods[Math.floor(Math.random() * moods.length)];
+
+      document.body.style.background = mood.bg;
+
+      const title = document.getElementById("mainTitle");
+      title.style.color = mood.title;
+      title.style.textShadow = `0 0 20px ${mood.glow}`;
+
+      const text = document.getElementById("moodText");
+      text.innerText = mood.name;
+      text.style.color = mood.text;
+      text.style.textShadow = `0 0 15px ${mood.glow}`;
+
+      const btn = document.getElementById("moodBtn");
+      btn.style.background = mood.btnBg;
+      btn.style.color = mood.btnText;
+      btn.style.boxShadow = `0 0 25px ${mood.glow}`;
+    }
+  </script>
+
+</body>
+</html>
